@@ -12,7 +12,7 @@ sanity:
   min: -3
   max: 20
 stale_after_days: 45
-value: 4.9
-period: 2026-10
+value: 4.1
+period: 2026-11
 published_on: null
-fetched_on: 2026-11-27
+fetched_on: 2026-11-29
