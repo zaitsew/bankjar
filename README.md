@@ -144,6 +144,19 @@ The old idiom is to sell someone a cat as a hare, that is, to swindle them. Bank
 
 </details>
 
+<details>
+<summary>❄</summary>
+
+**24 Dec, 19:12.** The *paga extra* lands.
+
+```math
+14 \times \text{€2,000} = 12 \times \text{€2,333.33} = \text{€28,000}
+```
+
+Two extra payslips a year, made of the other twelve. First-year net value of Christmas: €0.
+
+</details>
+
 <sub>Built by <a href="https://github.com/zaitsew">zaitsew</a> with a fleet of AI agents.</sub>
 
 <!-- teyla:reviewed 2026-11-13 -->
