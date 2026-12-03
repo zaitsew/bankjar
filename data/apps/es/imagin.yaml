@@ -8,8 +8,8 @@ ios:
   app_id: 1069665204
   url: https://apps.apple.com/es/app/id1069665204
   rating: 4.67
-  ratings_count: 163828
-  updated_on: 2026-11-19
+  ratings_count: 164829
+  updated_on: 2026-11-30
   languages:
     - CA
     - EN
@@ -18,12 +18,12 @@ ios:
 android:
   package: com.imaginbank.app
   url: https://play.google.com/store/apps/details?id=com.imaginbank.app&gl=ES
-  rating: 4.53
-  ratings_count: 294472
-  updated_on: 2026-11-18
+  rating: 4.52
+  ratings_count: 295182
+  updated_on: 2026-11-28
 features:
   bizum: { value: true, source_url: https://roams.es/finanzas/entidades-financieras/imaginbank/bizum/ }
   apple_pay: { value: null, source_url: null }
   google_pay: { value: null, source_url: null }
-verified_on: 2026-11-23
+verified_on: 2026-11-30
 notes: "imagin is CaixaBank's digital bank; it has its own app and no offers in BankJar yet."

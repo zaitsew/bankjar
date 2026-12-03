@@ -8,19 +8,19 @@ ios:
   app_id: 515972019
   url: https://apps.apple.com/es/app/id515972019
   rating: 4.48
-  ratings_count: 22561
-  updated_on: 2026-10-26
+  ratings_count: 22886
+  updated_on: 2026-11-26
   languages:
     - ES
 android:
   package: es.ibercaja.ibercajaapp
   url: https://play.google.com/store/apps/details?id=es.ibercaja.ibercajaapp&gl=ES
   rating: 4.54
-  ratings_count: 44998
-  updated_on: 2026-10-26
+  ratings_count: 45014
+  updated_on: 2026-11-25
 features:
   bizum: { value: null, source_url: null }
   apple_pay: { value: true, source_url: https://support.apple.com/es-lamr/109516 }
   google_pay: { value: true, source_url: https://support.google.com/pay/answer/7351836?hl=es }
-verified_on: 2026-11-23
+verified_on: 2026-11-30
 notes: null
