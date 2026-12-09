@@ -132,15 +132,10 @@ The site has [privacy](https://bankjar.fabriquefutur.com/privacy), [terms](https
 
 Code: Apache-2.0 ([LICENSE](LICENSE)). Data in `data/`: CC BY 4.0 ([data/LICENSE](data/LICENSE)).
 
-
-<details><summary>❄</summary>
+<sub>Built by <a href="https://github.com/zaitsew">zaitsew</a> with a fleet of AI agents.</sub>
 
 <img src=".github/egg/xmas.svg" width="100%" alt="**24 Dec, 19:12.** The *paga extra* lands.
 14 \times \text{€2,000} = 12 \times \text{€2,333.33} = \text{€28,000}
 Two extra payslips a year, made of the other twelve. First-year net value of Christmas: €0.">
-
-</details>
-
-<sub>Built by <a href="https://github.com/zaitsew">zaitsew</a> with a fleet of AI agents.</sub>
 
 <!-- teyla:reviewed 2026-11-13 -->
