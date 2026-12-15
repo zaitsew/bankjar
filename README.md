@@ -142,4 +142,13 @@ Code: Apache-2.0 ([LICENSE](LICENSE)). Data in `data/`: CC BY 4.0 ([data/LICENSE
 14 \times \text{€2,000} = 12 \times \text{€2,333.33} = \text{€28,000}
 Two extra payslips a year, made of the other twelve. First-year net value of Christmas: €0.">
 
+---
+
+<p align="center">
+  <a href="https://zaitsew.com"><img src=".github/made-by.svg" width="100%" alt="Designed and built by Ivan Zaitsew, founder of Fabrique Futur"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/zaitsew">github.com/zaitsew</a> · <a href="https://zaitsew.com">zaitsew.com</a> · <a href="https://fafutur.com">fafutur.com</a>
+</p>
+
 <!-- teyla:reviewed 2026-11-13 -->
