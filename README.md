@@ -144,6 +144,8 @@ Two extra payslips a year, made of the other twelve. First-year net value of Chr
 
 ---
 
+## Made by
+
 <p align="center">
   <a href="https://zaitsew.com"><img src=".github/made-by.svg" width="100%" alt="Designed and built by Ivan Zaitsew, founder of Fabrique Futur"></a>
 </p>
