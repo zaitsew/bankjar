@@ -1,6 +1,8 @@
 <!-- Pictures: docs/readme/spec.json, drawn by readme-kit. Do not edit the SVGs by hand. -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" alt="BankJar: rank Spanish bank offers by first-year net value. One table, one formula, every catch and source. Open code, open data, MCP for agents." width="100%"></picture>
 
+<p><img alt="Status: building" src="https://img.shields.io/badge/status-building-6E7781?style=flat-square"> <img alt="Platform: web" src="https://img.shields.io/badge/platform-web-254BFF?style=flat-square"> <img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-24292F?style=flat-square"></p>
+
 **Say what you want from your bank, and see which Spanish offer pays most after its catches.**
 
 BankJar covers salary bonuses, savings, free accounts, term deposits and welcome bonuses: 66 offers, each with its catch and its source. It also ranks 24 Spanish bank apps. Open code (Apache-2.0), open data (CC BY 4.0), for people and for AI agents. Alpha, live on the web.
@@ -131,8 +133,6 @@ The site has [privacy](https://bankjar.fabriquefutur.com/privacy), [terms](https
 ## Licence
 
 Code: Apache-2.0 ([LICENSE](LICENSE)). Data in `data/`: CC BY 4.0 ([data/LICENSE](data/LICENSE)).
-
-<sub>Built by <a href="https://github.com/zaitsew">zaitsew</a> with a fleet of AI agents.</sub>
 
 ---
 
