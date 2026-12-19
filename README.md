@@ -86,6 +86,8 @@ More in `docs/ARCHITECTURE.md` under "For agents".
 
 ## Contribute
 
+Issues and small pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability privately, see [SECURITY.md](SECURITY.md).
+
 <details>
 <summary>Report a wrong offer</summary>
 
