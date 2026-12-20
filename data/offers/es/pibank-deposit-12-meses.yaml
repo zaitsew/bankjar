@@ -5,7 +5,7 @@ bank_slug: pibank
 country: ES
 goal: deposit
 product_name: Depósito Pibank 12 meses
-headline: "3.03% TAE for 12 months, no minimum or maximum, interest paid quarterly, offer to 30 Nov 2026"
+headline: "3.03% TAE for 12 months, no minimum or maximum, interest paid quarterly, offer to 31 Dec 2026"
 reward:
   type: rate
   value_eur: null
@@ -25,13 +25,13 @@ fees:
   notes: "No maintenance or administration fees on the associated account"
 penalty: "Early cancellation (partial or total) deducts all interest already received; partial cancellation penalises only the amount withdrawn"
 eligibility:
-  residents_only: null
-  nie_tie_ok: null
+  residents_only: true
+  nie_tie_ok: true
   non_residents: null
   notes: null
-valid_until: 2026-11-30
+valid_until: 2026-12-31
 source_url: https://www.pibank.es/deposito-bancario-plazo-fijo/
 confirmed_by: bank
-verified_on: 2026-11-14
-notes: "The page says 'Oferta válida hasta el 30/11/2026' (was 31/10/2026). Rate unchanged."
+verified_on: 2026-12-20
+notes: "The page says 'Oferta válida hasta el 31/12/2026' (was 30/11/2026). Rate unchanged. Eligibility read 2026-12-20: Spanish tax resident, 18+, DNI or NIE, needs a Pibank Cuenta Nómina or Cuenta Remunerada."
 paid_placement: false

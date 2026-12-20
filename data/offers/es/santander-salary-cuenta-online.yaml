@@ -23,7 +23,7 @@ requirements:
     - Income must not already be paid into Santander
     - 3 Bizum payments a month (or 1 credit card transaction) for the Bizum bonus
     - 2 direct debits a month for the direct-debit bonus
-    - Sign up before 30 October 2026
+    - Sign up before 31 March 2027
 fees:
   monthly_eur: 0
   notes: Online Account has no maintenance fee and no conditions; debit card has no issuance or maintenance fee; euro transfers free except urgent ones.
@@ -36,6 +36,6 @@ eligibility:
 valid_until: 2027-03-31
 source_url: https://www.bancosantander.es/en/particulares/cuentas-bancarias/cuentas-nomina/
 confirmed_by: bank
-verified_on: 2026-11-14
+verified_on: 2026-12-20
 notes: "Was valid until 2026-10-30; the bank page now says sign up before 2027-03-31. Figures unchanged (up to EUR 840 over 24 months: EUR 360 payroll, EUR 240 Bizum, EUR 240 direct debits). The iPhone 17 Pro Max for a 3-year commitment is not on the Santander page fetched; Roams (Jul 2026) describes a 36-month iPhone rental (17e at EUR 1,200 payroll; 17 at EUR 3,000) with no lock-in, not verified on a bank page."
 paid_placement: false

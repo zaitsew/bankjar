@@ -20,7 +20,7 @@ requirements:
   new_customer_only: true
   other:
     - "New digital customer with no current relationship or open financing study at Kutxabank"
-    - "Activate the account between 2026-10-05 and 2026-11-22"
+    - "Activate the account between 2026-10-05 and 2027-01-17"
     - "Sign up in the Kutxabank app with an ID"
 fees:
   monthly_eur: 0
@@ -31,9 +31,9 @@ eligibility:
   nie_tie_ok: null
   non_residents: null
   notes: null
-valid_until: 2026-11-22
+valid_until: 2027-01-17
 source_url: https://www.rankia.com/blog/cuentas-corrientes/7544345-mejores-cuentas-remuneradas-noviembre-2026
 confirmed_by: aggregator
-verified_on: 2026-11-14
-notes: "Figures unchanged (3.10% TAE for 12 months, EUR 100,000, then 0.75% TAE). The bank page returned 404, so confirmed from Rankia (updated 2026-11-13: activation until 22 Nov 2026, second year 0.75% TAE) and Kelisto, Finect and Finantres reports. valid_until is the last day to activate the account. The page also advertises up to EUR 600 for payroll (see kutxabank-salary-trae-tu-nomina)."
+verified_on: 2026-12-20
+notes: "Figures unchanged (3.10% TAE for 12 months, EUR 100,000, then 0.75% TAE). The bank page returned 404 on 2026-12-20, so this rests on aggregator and press pages only: Rankia (updated 2026-12-16: 3.10% TAE first year, up to EUR 100,000, 0.75% second year) and Finantres (2026-11-25: activation extended to 17 Jan 2027). The bank's own page was not read. valid_until is the last day to activate the account. The page also advertises up to EUR 600 for payroll (see kutxabank-salary-trae-tu-nomina)."
 paid_placement: false

@@ -31,6 +31,6 @@ eligibility:
 valid_until: null
 source_url: https://www.kelisto.es/cuentas-nomina/bancos/bankinter/cuenta-nomina
 confirmed_by: aggregator
-verified_on: 2026-11-14
-notes: bankinter.com could not be fetched (HTTP 403); fees come from Kelisto (page updated 27 Oct 2026, re-read 2026-11-14).
+verified_on: 2026-12-20
+notes: bankinter.com could not be fetched (HTTP 403); fees come from the Cuenta Digital entry in the "similar accounts" block of Kelisto's Bankinter and BBVA pages (updated 27 Oct and 11 Nov 2026, re-read 2026-12-20); the linked Kelisto page itself covers the Cuenta Nómina. No stand-alone Cuenta Digital page was found.
 paid_placement: false

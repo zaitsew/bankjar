@@ -32,6 +32,6 @@ eligibility:
 valid_until: null
 source_url: https://www.revolut.com/es-ES/our-pricing-plans/
 confirmed_by: bank
-verified_on: 2026-10-22
+verified_on: 2026-12-20
 notes: Paid plans (Plus, Premium, Metal, Ultra) exist; their monthly prices are not shown in the text fetched, so they are not included. No welcome or referral bonus was found on the fetched pages. Revolut Bank UAB, Sucursal en España provides the accounts.
 paid_placement: false

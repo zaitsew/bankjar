@@ -33,6 +33,6 @@ eligibility:
 valid_until: null
 source_url: https://www.helpmycash.com/cuentas/ing/cuenta-naranja/
 confirmed_by: aggregator
-verified_on: 2026-11-14
+verified_on: 2026-12-20
 notes: "Checked 2026-11-14 on HelpMyCash (updated 2026-11-09) and Kelisto (updated 2026-09-30): 0.30% TAE without payroll, unchanged. ing.es/cuenta-naranja no longer lists the rate. Rate has no end date stated. Interest is credited on day 1 of each month. Dutch deposit guarantee up to EUR 100,000 per depositor."
 paid_placement: false
