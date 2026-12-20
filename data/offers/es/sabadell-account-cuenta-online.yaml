@@ -9,7 +9,7 @@ headline: Everyday account with no fees and no conditions, free debit and credit
 reward:
   type: none
   value_eur: null
-  description: "No reward on the account itself. 3% cashback on direct-debited electricity and gas bills, unlimited."
+  description: "No reward on the account itself. 3% cashback on direct-debited bills (Kelisto wording; the electricity and gas scope and the limit were not confirmed)."
   paid_when: null
 rate_tae: null
 promo_months: null
@@ -31,6 +31,6 @@ eligibility:
 valid_until: null
 source_url: https://www.kelisto.es/cuentas-nomina/bancos/banc-sabadell/cuenta-online-banco-sabadell
 confirmed_by: aggregator
-verified_on: 2026-11-14
-notes: bancsabadell.com returns HTTP 403; no-fee and no-condition status re-read on Kelisto, page updated 13 Nov 2026. Bank page earlier listed 3% cashback on electricity and gas bills. Savings rate promotion is listed separately.
+verified_on: 2026-12-20
+notes: bancsabadell.com returns HTTP 403; no-fee and no-condition status re-read 2026-12-20 on Kelisto, page updated 25 Nov 2026, plus the eligibility lines of terms edition 12-26. Bank page earlier listed 3% cashback on electricity and gas bills; Kelisto now says only 3% of bills. Savings rate promotion is listed separately.
 paid_placement: false

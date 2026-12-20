@@ -36,6 +36,6 @@ eligibility:
 valid_until: 2026-11-20
 source_url: https://www.ing.es/sobre-ing/pdf/bases-legales-promo-ING400-2026-09.pdf
 confirmed_by: bank
-verified_on: 2026-11-14
-notes: "Was valid until 2026-10-31; the bank page https://www.ing.es/cuenta-nomina-ing now says the sign-up deadline is extended to 20/11 (no year printed; read as 2026 from the 20/01/2027 condition date). Figures unchanged: EUR 400 gross, 12 months. The page does not print the EUR 700 figure; it comes from the legal terms (recurring income of EUR 700+ if there is no payroll). Source PDF is the September legal terms (period 2026-08-24 to 2026-10-31), not updated for the extension. Existing or former ING customers are excluded."
+verified_on: 2026-12-20
+notes: "Ended: on 2026-12-20 three ING pages (cuenta-nomina-ing, cuentas-ing, home) no longer mention ING400 or the 20/11 extension, and Cuenta Nómina is now sold as Plan ING Go; valid_until 2026-11-20 stays as the last known sign-up date. No ING page states explicitly that it ended. Was valid until 2026-10-31; the bank page https://www.ing.es/cuenta-nomina-ing now says the sign-up deadline is extended to 20/11 (no year printed; read as 2026 from the 20/01/2027 condition date). Figures unchanged: EUR 400 gross, 12 months. The page does not print the EUR 700 figure; it comes from the legal terms (recurring income of EUR 700+ if there is no payroll). Source PDF is the September legal terms (period 2026-08-24 to 2026-10-31), not updated for the extension. Existing or former ING customers are excluded."
 paid_placement: false

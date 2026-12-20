@@ -5,13 +5,13 @@ bank_slug: sme-bank
 country: ES
 goal: deposit
 product_name: SME Bank 12-month deposit via Raisin
-headline: 3.35% TAE for 12 months at SME Bank (Lithuania), opened through Raisin
+headline: 3.90% TAE for 12 months at SME Bank (Lithuania), opened through Raisin
 reward:
   type: rate
   value_eur: null
-  description: Fixed 3.35% TAE for a 12-month deposit at SME Bank (Lithuania, rated A), contracted through the Raisin platform with no fee for the saver. Capital and interest are paid at maturity.
+  description: Fixed 3.90% TAE for a 12-month deposit at SME Bank (Lithuania, rated A), contracted through the Raisin platform with no fee for the saver. Capital and interest are paid at maturity.
   paid_when: At maturity (12 months)
-rate_tae: 3.35
+rate_tae: 3.90
 promo_months: 12
 balance_cap_eur: 100000
 commitment_months: 12
@@ -33,6 +33,6 @@ eligibility:
 valid_until: null
 source_url: https://www.raisin.com/es-es/depositos-a-plazo-fijo/depositos-un-ano/
 confirmed_by: bank
-verified_on: 2026-11-14
-notes: Rate unchanged at 3.35%; Raisin 12-month page updated 13 Nov 2026 (EUR 100,000 cap not shown on it, unchanged). The Raisin bank page for SME Bank shows 3.31% for 1 year with data dated 09/06/2026, so the rate moves; confirm in the Raisin app. Raisin describes SME Bank as a digital bank oriented to businesses; the Raisin 12-month page lists its deposit for savers. Guarantee is the Lithuanian scheme, EUR 100,000 per depositor and bank.
+verified_on: 2026-12-20
+notes: Was 3.35% TAE on 13 Nov 2026; now 3.90% on the Raisin 12-month page updated 16 Dec 2026 (rate effective 2026-12-16; nominal 3.85%). The minimum EUR 20,000 and the EUR 100,000 cap are in the page's embedded product data. The Raisin bank page for SME Bank shows 3.31% for 1 year with data dated 09/06/2026, so the rate moves; confirm in the Raisin app. Raisin describes SME Bank as a digital bank oriented to businesses; the Raisin 12-month page lists its deposit for savers. Guarantee is the Lithuanian scheme, EUR 100,000 per depositor and bank.
 paid_placement: false

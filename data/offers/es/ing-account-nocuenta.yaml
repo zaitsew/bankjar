@@ -28,9 +28,9 @@ eligibility:
   nie_tie_ok: null
   non_residents: null
   notes: null
-valid_until: null
+valid_until: 2026-12-19
 source_url: https://www.ing.es/cuentas-ing
 confirmed_by: bank
-verified_on: 2026-10-22
-notes: "Opening also opens a Cuenta NARANJA at 0.30% TAE for new customers. Physical card details were not read from the page."
+verified_on: 2026-12-20
+notes: "No longer sold: on 2026-12-20 the NoCuenta does not appear on https://www.ing.es/cuentas-ing, /cuenta-nomina-ing or the home page and its URL returns 404; the fee-free account is now the Cuenta Nómina Plan ING Go (EUR 0 only with payroll, EUR 700 income or age under 28). valid_until 2026-12-19 is the day before this check, not a date ING printed. Opening also opens a Cuenta NARANJA at 0.30% TAE for new customers. Physical card details were not read from the page."
 paid_placement: false

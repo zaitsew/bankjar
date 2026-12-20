@@ -4,12 +4,12 @@ bank: ING
 bank_slug: ing
 country: ES
 goal: account
-product_name: Cuenta NÓMINA
+product_name: Cuenta NÓMINA (Plan ING Go)
 headline: "Free current account with free cards and transfers if EUR 700+ arrives monthly, else EUR 3 a month"
 reward:
   type: fee_waiver
   value_eur: null
-  description: "No maintenance fee, free debit and credit cards, free same-day transfers, free cash at thousands of ATMs and shops, 2 days of free overdraft, free travel plan (refund of foreign payment fees up to EUR 1,000 and 2 foreign ATM withdrawals)."
+  description: "No maintenance fee, free debit and credit cards, free cash at more than 8,000 ATMs, 2 days of free overdraft. Activating the Plan de viaje refunds foreign-currency fees up to EUR 1,000 and 2 foreign ATM withdrawals (its price is not printed). While the plan is active the Cuenta NARANJA pays 1.00% TAE."
   paid_when: null
 rate_tae: null
 promo_months: null
@@ -33,6 +33,6 @@ eligibility:
 valid_until: null
 source_url: https://www.ing.es/cuenta-nomina-ing
 confirmed_by: bank
-verified_on: 2026-10-22
-notes: "Max 3 transactional accounts per customer. Opening also opens a free Cuenta NARANJA for new customers."
+verified_on: 2026-12-20
+notes: "On 2026-12-20 the page sells four plans (ING Go EUR 0 with payroll or EUR 700 monthly income or age under 28, else EUR 3; ING More EUR 8.99; ING Extra EUR 17.99; ING Max from January 2027). Max 3 transactional accounts per customer (not re-read). Opening also opens a free Cuenta NARANJA for new customers."
 paid_placement: false

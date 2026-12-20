@@ -33,6 +33,6 @@ eligibility:
 valid_until: null
 source_url: https://www.helpmycash.com/cuentas/ing/cuenta-naranja/
 confirmed_by: aggregator
-verified_on: 2026-11-14
+verified_on: 2026-12-20
 notes: "1.00% TAE with an active Cuenta NÓMINA confirmed 2026-11-14 on HelpMyCash (updated 2026-11-09) and Kelisto (0.995% TIN). ing.es no longer shows the rate on the fetched pages. Was min_monthly_income_eur 700; no payroll minimum is stated for the 1% on any page today (the EUR 700 figure belongs to a separate payroll promotion), so it is now null. Balance up to EUR 5,000,000. No end date stated."
 paid_placement: false
