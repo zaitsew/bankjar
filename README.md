@@ -135,7 +135,7 @@ The site has [privacy](https://bankjar.fabriquefutur.com/privacy), [terms](https
 Code: Apache-2.0 ([LICENSE](LICENSE)). Data in `data/`: CC BY 4.0 ([data/LICENSE](data/LICENSE)).
 
 <details>
-<summary>🎄 <b>19:12. Who really pays for the two extra payslips?</b></summary>
+<summary>🎄 <b>Happy Christmas</b></summary>
 
 <img src=".github/egg/xmas.svg" width="100%" alt="**24 Dec, 19:12.** The *paga extra* lands.
 14 \times \text{€2,000} = 12 \times \text{€2,333.33} = \text{€28,000}
