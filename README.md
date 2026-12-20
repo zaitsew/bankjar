@@ -111,7 +111,7 @@ Store numbers are written by `npm run fetch-apps`. Bizum, Apple Pay and Google P
 
 The store numbers refresh every Monday: `scripts/refresh-apps.sh` fetches them, opens and merges a data-only PR after `./check.sh`, and deploys. `scripts/install-launchd.sh` installs the job (`--remove` uninstalls it); `scripts/refresh-apps.sh --dry` shows the diff without shipping. Log: `~/Library/Logs/bankjar-app-refresh.log`.
 
-Offers are re-checked against their sources every Sunday: `scripts/verify-weekly.sh` runs `npm run verify-offers` and opens a PR with the report in `docs/verification/offers-latest.md`. A person reviews it.
+Offers are re-checked against their sources every Sunday: `scripts/verify-weekly.sh` runs `npm run verify-offers` and opens a PR with the report in `docs/verification/offers-latest.md`. A person reviews it. A newer weekly PR closes the older unmerged one with a comment that names it.
 
 </details>
 
