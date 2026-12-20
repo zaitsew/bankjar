@@ -99,6 +99,19 @@ describe("clear_leftover_worktree: the start-of-run guard", () => {
     expect(fs.existsSync(wt)).toBe(true);
   });
 
+  it("does not trust a remote-tracking ref whose branch was deleted on the remote", () => {
+    fs.writeFileSync(path.join(wt, "b.txt"), "b\n");
+    git(wt, "add", "b.txt");
+    git(wt, "commit", "-q", "-m", "data");
+    git(wt, "push", "-q", "-u", "origin", "benchmark-refresh-1");
+    // Someone deletes the branch on the remote; the local origin/... ref is now stale.
+    git(origin, "branch", "-D", "benchmark-refresh-1");
+    const r = run(`clear_leftover_worktree "${repo}" "${wt}"`);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("on no remote branch");
+    expect(fs.existsSync(wt)).toBe(true);
+  });
+
   it("stops, rather than guessing, when the remote cannot be read", () => {
     git(repo, "remote", "set-url", "origin", path.join(tmp, "gone.git"));
     const r = run(`clear_leftover_worktree "${repo}" "${wt}"`);
@@ -233,6 +246,8 @@ describe("the three job scripts use the guards", () => {
     expect(text).toContain("scripts/lib/jobs.sh");
     expect(text).toContain("clear_leftover_worktree");
     expect(text).toContain("finish_worktree");
+    // The EXIT trap may remove only a worktree this run created.
+    expect(text).toContain("WT_OWNED=1");
     expect(text).not.toContain("is left from an earlier run; inspect it");
   });
 

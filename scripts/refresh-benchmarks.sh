@@ -58,12 +58,15 @@ echo $$ > "$LOCK/pid"
 # The worktree is this run's own. After every run, successful or not, remove it once
 # the facts say nothing is lost (clean, every commit on a remote branch). Otherwise keep
 # it and name the cause. A non-zero exit also logs the command that failed.
+WT_OWNED=0
 cleanup() {
   local rc=$?
   trap - ERR
   job_exit_note "$rc"
   cd "$REPO"
-  finish_worktree "$REPO" "$WT"
+  # Only a worktree this run created is the run's to remove; a leftover the start guard
+  # refused to clear stays exactly as found.
+  if [ "$WT_OWNED" = 1 ]; then finish_worktree "$REPO" "$WT"; fi
   rm -rf "$LOCK"
 }
 trap cleanup EXIT
@@ -81,6 +84,7 @@ fi
 git -C "$REPO" fetch -q origin main
 mkdir -p "$(dirname "$WT")"
 git -C "$REPO" worktree add -q -b "$BRANCH" "$WT" origin/main
+WT_OWNED=1
 cd "$WT"
 
 if [ -n "${BANKJAR_NODE_MODULES:-}" ]; then

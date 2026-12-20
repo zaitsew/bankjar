@@ -53,13 +53,16 @@ echo $$ > "$LOCK/pid"
 # The worktree is this run's own. After every run, successful or not, remove it once
 # the facts say nothing is lost (clean, every commit on a remote branch). Otherwise keep
 # it and name the cause. A non-zero exit also logs the command that failed.
+WT_OWNED=0
 cleanup() {
   local rc=$?
   trap - ERR
   job_exit_note "$rc"
   cd "$REPO"
   rm -f "$WT/node_modules" 2>/dev/null || true # a symlink to the main checkout's modules
-  finish_worktree "$REPO" "$WT"
+  # Only a worktree this run created is the run's to remove; a leftover the start guard
+  # refused to clear stays exactly as found.
+  if [ "$WT_OWNED" = 1 ]; then finish_worktree "$REPO" "$WT"; fi
   rm -rf "$LOCK"
 }
 trap cleanup EXIT
@@ -83,7 +86,6 @@ if [ "$DRY" = 0 ]; then
   # is not an earlier PR; the "already exists" check below handles it.
   if ! open_prs="$(gh pr list --repo zaitsew/bankjar --state open --search 'head:verify-weekly-' --json number,headRefName --jq "[.[] | select(.headRefName | startswith(\"verify-weekly-\")) | select(.headRefName != \"${BRANCH}\")] | map(.number | tostring) | join(\" \")")"; then
     log "STOP: could not list open verifier PRs (GitHub API error); nothing done"
-    rm -rf "$LOCK"
     exit 1
   fi
   if [ -n "$open_prs" ]; then
@@ -93,27 +95,26 @@ if [ "$DRY" = 0 ]; then
     # Today's branch exists. If an earlier run pushed it but failed to open the PR, open it now.
     if ! pr_count="$(gh pr list --repo zaitsew/bankjar --state all --head "$BRANCH" --json number --jq 'length')"; then
       log "STOP: branch ${BRANCH} exists and the PR lookup failed (GitHub API error)"
-      rm -rf "$LOCK"
       exit 1
     fi
     if [ "$pr_count" = "0" ]; then
-      if gh pr create --repo zaitsew/bankjar --head "$BRANCH" --base main --title "Verifier: weekly report ${TODAY}" --body "Opened by a retry: an earlier run pushed ${BRANCH} but could not open its PR. The report is docs/verification/offers-latest.md on the branch. Review before merging; never merged automatically."; then
-        log "opened the missing PR for ${BRANCH}"
-        rm -rf "$LOCK"
+      if retry_url="$(gh pr create --repo zaitsew/bankjar --head "$BRANCH" --base main --title "Verifier: weekly report ${TODAY}" --body "Opened by a retry: an earlier run pushed ${BRANCH} but could not open its PR. The report is docs/verification/offers-latest.md on the branch. Review before merging; never merged automatically.")"; then
+        log "opened the missing PR for ${BRANCH}: ${retry_url}"
+        # shellcheck disable=SC2086
+        [ -z "$open_prs" ] || supersede_prs zaitsew/bankjar "Superseded by ${retry_url}: the weekly run of ${TODAY} replaces this report with a newer one." $open_prs
         exit 0
       fi
       log "STOP: branch ${BRANCH} exists with no PR, and opening one failed; open it by hand"
-      rm -rf "$LOCK"
       exit 1
     fi
     log "branch ${BRANCH} already exists on origin with a PR; today's run was done. Stopping."
-    rm -rf "$LOCK"
     exit 0
   fi
 fi
 
 mkdir -p "$(dirname "$WT")"
 git -C "$REPO" worktree add -q -b "$BRANCH" "$WT" "$BASE_REF"
+WT_OWNED=1
 cd "$WT"
 
 # The verifier is network-bound, not a build: no build slot is awaited here. Disk is

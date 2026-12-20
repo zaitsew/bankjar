@@ -50,7 +50,7 @@ worktree_blockers() {
   if [ -n "$dirty" ]; then
     echo "uncommitted work: $(printf '%s' "$dirty" | head -5 | tr '\n' ';')"
   fi
-  if ! git -C "$repo" fetch -q origin 2>/dev/null; then
+  if ! git -C "$repo" fetch -q --prune origin 2>/dev/null; then
     echo "git fetch origin failed, so it is unknown whether the commits reached the remote"
     return 0
   fi
