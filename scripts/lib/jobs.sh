@@ -55,7 +55,7 @@ worktree_blockers() {
     return 0
   fi
   head="$(git -C "$wt" rev-parse HEAD 2>/dev/null || true)"
-  if [ -n "$head" ] && [ -z "$(git -C "$repo" branch -r --contains "$head" 2>/dev/null)" ]; then
+  if [ -n "$head" ] && [ -z "$(git -C "$repo" branch -r --contains "$head" 2>/dev/null | grep -E '^ *origin/' | grep -v ' -> ' || true)" ]; then
     echo "commit ${head} (branch $(git -C "$wt" rev-parse --abbrev-ref HEAD 2>/dev/null || echo '?')) is on no remote branch"
   fi
 }

@@ -59,10 +59,12 @@ cleanup() {
   trap - ERR
   job_exit_note "$rc"
   cd "$REPO"
-  rm -f "$WT/node_modules" 2>/dev/null || true # a symlink to the main checkout's modules
-  # Only a worktree this run created is the run's to remove; a leftover the start guard
+  # Only a worktree this run created is the run's to touch; a leftover the start guard
   # refused to clear stays exactly as found.
-  if [ "$WT_OWNED" = 1 ]; then finish_worktree "$REPO" "$WT"; fi
+  if [ "$WT_OWNED" = 1 ]; then
+    [ -L "$WT/node_modules" ] && rm -f "$WT/node_modules" # symlink to the main checkout's modules
+    finish_worktree "$REPO" "$WT"
+  fi
   rm -rf "$LOCK"
 }
 trap cleanup EXIT

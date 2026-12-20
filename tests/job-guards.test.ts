@@ -112,6 +112,21 @@ describe("clear_leftover_worktree: the start-of-run guard", () => {
     expect(fs.existsSync(wt)).toBe(true);
   });
 
+  it("does not count a branch on a second remote as the commit being safe", () => {
+    fs.writeFileSync(path.join(wt, "b.txt"), "b\n");
+    git(wt, "add", "b.txt");
+    git(wt, "commit", "-q", "-m", "data");
+    const other = path.join(tmp, "other.git");
+    git(tmp, "init", "-q", "--bare", "-b", "main", other);
+    git(repo, "remote", "add", "other", other);
+    git(wt, "push", "-q", "other", "benchmark-refresh-1");
+    git(repo, "fetch", "-q", "other");
+    const r = run(`clear_leftover_worktree "${repo}" "${wt}"`);
+    expect(r.code).toBe(1);
+    expect(r.out).toContain("on no remote branch");
+    expect(fs.existsSync(wt)).toBe(true);
+  });
+
   it("stops, rather than guessing, when the remote cannot be read", () => {
     git(repo, "remote", "set-url", "origin", path.join(tmp, "gone.git"));
     const r = run(`clear_leftover_worktree "${repo}" "${wt}"`);
@@ -249,6 +264,14 @@ describe("the three job scripts use the guards", () => {
     // The EXIT trap may remove only a worktree this run created.
     expect(text).toContain("WT_OWNED=1");
     expect(text).not.toContain("is left from an earlier run; inspect it");
+  });
+
+  it("verify-weekly.sh touches a worktree's node_modules only inside the owned-run branch", () => {
+    const text = fs.readFileSync(path.join(root, "scripts/verify-weekly.sh"), "utf8");
+    const cleanup = text.slice(text.indexOf("cleanup() {"), text.indexOf("trap cleanup EXIT"));
+    const unguarded = cleanup.split("\n").filter((l) => l.includes("node_modules") && !l.trim().startsWith("#"));
+    expect(unguarded).toHaveLength(1);
+    expect(cleanup.indexOf('if [ "$WT_OWNED" = 1 ]')).toBeLessThan(cleanup.indexOf("node_modules"));
   });
 
   it("verify-weekly.sh no longer stops for good on an open verifier PR", () => {
