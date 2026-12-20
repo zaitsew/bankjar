@@ -7,21 +7,21 @@ app_name: "Self Bank"
 ios:
   app_id: 6739063648
   url: https://apps.apple.com/es/app/id6739063648
-  rating: 2.29
-  ratings_count: 58
-  updated_on: 2026-10-23
+  rating: 2.27
+  ratings_count: 59
+  updated_on: 2026-12-10
   languages:
     - EN
     - ES
 android:
   package: com.singular.selfbankapp
   url: https://play.google.com/store/apps/details?id=com.singular.selfbankapp&gl=ES
-  rating: 2.33
-  ratings_count: 104
-  updated_on: 2026-10-16
+  rating: 2.38
+  ratings_count: 105
+  updated_on: 2026-12-10
 features:
   bizum: { value: null, source_url: null }
   apple_pay: { value: null, source_url: null }
   google_pay: { value: null, source_url: null }
-verified_on: 2026-11-23
+verified_on: 2026-12-20
 notes: null

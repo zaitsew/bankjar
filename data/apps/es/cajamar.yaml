@@ -7,9 +7,9 @@ app_name: "Grupo Cajamar"
 ios:
   app_id: 1218170094
   url: https://apps.apple.com/es/app/id1218170094
-  rating: 2.3
-  ratings_count: 2474
-  updated_on: 2026-11-04
+  rating: 2.29
+  ratings_count: 2500
+  updated_on: 2026-12-17
   languages:
     - EN
     - ES
@@ -17,11 +17,11 @@ android:
   package: com.grupocajamar.wefferent
   url: https://play.google.com/store/apps/details?id=com.grupocajamar.wefferent&gl=ES
   rating: 2.72
-  ratings_count: 15360
-  updated_on: 2026-10-19
+  ratings_count: 15399
+  updated_on: 2026-11-17
 features:
   bizum: { value: null, source_url: null }
   apple_pay: { value: true, source_url: https://support.apple.com/es-lamr/109516 }
   google_pay: { value: null, source_url: null }
-verified_on: 2026-11-23
+verified_on: 2026-12-20
 notes: null
