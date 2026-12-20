@@ -17,7 +17,7 @@
 # lock). The worktree is removed at the end unless it holds a commit no remote
 # has. If last week's verifier PR is still open, the run stops: nobody has
 # reviewed it yet.
-set -euo pipefail
+set -Eeuo pipefail
 
 DRY=0
 [ "${1:-}" = "--dry" ] && DRY=1
@@ -32,6 +32,9 @@ BRANCH="verify-weekly-${TODAY}"
 REPORT_MD="docs/verification/offers-latest.md"
 
 log() { printf '%s  %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
+# shellcheck source=lib/jobs.sh
+. "$REPO/scripts/lib/jobs.sh"
+job_trap_failures
 
 # One run at a time: mkdir is atomic. A lock whose PID is gone is left by a crash.
 mkdir -p "$(dirname "$LOCK")"
@@ -47,74 +50,73 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 echo $$ > "$LOCK/pid"
 
-# The worktree is this run's own. Remove it at the end, unless it holds a commit
-# that reached no remote: then keep it and say so, so nothing is lost.
+# The worktree is this run's own. After every run, successful or not, remove it once
+# the facts say nothing is lost (clean, every commit on a remote branch). Otherwise keep
+# it and name the cause. A non-zero exit also logs the command that failed.
+WT_OWNED=0
 cleanup() {
+  local rc=$?
+  trap - ERR
+  job_exit_note "$rc"
   cd "$REPO"
-  if [ -d "$WT" ]; then
-    rm -f "$WT/node_modules" 2>/dev/null || true # a symlink to the main checkout's modules
-    head="$(git -C "$WT" rev-parse HEAD 2>/dev/null || true)"
-    if [ -n "$head" ] && [ -z "$(git -C "$REPO" branch -r --contains "$head" 2>/dev/null)" ]; then
-      log "KEPT ${WT}: commit ${head} is on no remote; push or delete it by hand"
-    else
-      git worktree remove --force "$WT" >/dev/null 2>&1 || true
-      git worktree prune
-      git branch -D "$BRANCH" >/dev/null 2>&1 || true
-    fi
+  # Only a worktree this run created is the run's to touch; a leftover the start guard
+  # refused to clear stays exactly as found.
+  if [ "$WT_OWNED" = 1 ]; then
+    [ -L "$WT/node_modules" ] && rm -f "$WT/node_modules" # symlink to the main checkout's modules
+    finish_worktree "$REPO" "$WT"
   fi
   rm -rf "$LOCK"
 }
+trap cleanup EXIT
 
 log "start (dry=${DRY})"
 
-# A worktree here outlived its run (a crash, or a commit kept above). Never
-# delete it blind: stop and let a person look.
-if [ -d "$WT" ]; then
-  log "STOP: ${WT} is left from an earlier run; inspect it, then: git -C ${REPO} worktree remove ${WT}"
-  rm -rf "$LOCK"
+# A worktree here outlived its run (a crash, a failed push). Clean and fully on the
+# remote: remove it and go on. Holding work no remote has: stop and name it.
+if ! clear_leftover_worktree "$REPO" "$WT"; then
   exit 1
 fi
 
 git -C "$REPO" fetch -q origin main
 
+open_prs=""
 if [ "$DRY" = 0 ]; then
   # Fail closed: a GitHub API error must not read as "no open PR".
-  if ! open_prs="$(gh pr list --repo zaitsew/bankjar --state open --search 'head:verify-weekly-' --json number,headRefName --jq '[.[] | select(.headRefName | startswith("verify-weekly-"))] | map("#\(.number) \(.headRefName)") | join(", ")')"; then
+  # Earlier verifier PRs that are still open are replaced by this run's PR (closed
+  # with a comment once the new one exists): a report nobody reviewed is out of date
+  # by next Sunday, and stopping here would stop the job for good. Today's own branch
+  # is not an earlier PR; the "already exists" check below handles it.
+  if ! open_prs="$(gh pr list --repo zaitsew/bankjar --state open --search 'head:verify-weekly-' --json number,headRefName --jq "[.[] | select(.headRefName | startswith(\"verify-weekly-\")) | select(.headRefName != \"${BRANCH}\")] | map(.number | tostring) | join(\" \")")"; then
     log "STOP: could not list open verifier PRs (GitHub API error); nothing done"
-    rm -rf "$LOCK"
     exit 1
   fi
   if [ -n "$open_prs" ]; then
-    log "an earlier verifier PR is still open (${open_prs}); review or close it first. Stopping."
-    rm -rf "$LOCK"
-    exit 0
+    log "earlier verifier PR(s) still open: ${open_prs}; this run replaces them"
   fi
   if git -C "$REPO" ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
     # Today's branch exists. If an earlier run pushed it but failed to open the PR, open it now.
     if ! pr_count="$(gh pr list --repo zaitsew/bankjar --state all --head "$BRANCH" --json number --jq 'length')"; then
       log "STOP: branch ${BRANCH} exists and the PR lookup failed (GitHub API error)"
-      rm -rf "$LOCK"
       exit 1
     fi
     if [ "$pr_count" = "0" ]; then
-      if gh pr create --repo zaitsew/bankjar --head "$BRANCH" --base main --title "Verifier: weekly report ${TODAY}" --body "Opened by a retry: an earlier run pushed ${BRANCH} but could not open its PR. The report is docs/verification/offers-latest.md on the branch. Review before merging; never merged automatically."; then
-        log "opened the missing PR for ${BRANCH}"
-        rm -rf "$LOCK"
+      if retry_url="$(gh pr create --repo zaitsew/bankjar --head "$BRANCH" --base main --title "Verifier: weekly report ${TODAY}" --body "Opened by a retry: an earlier run pushed ${BRANCH} but could not open its PR. The report is docs/verification/offers-latest.md on the branch. Review before merging; never merged automatically.")"; then
+        log "opened the missing PR for ${BRANCH}: ${retry_url}"
+        # shellcheck disable=SC2086
+        [ -z "$open_prs" ] || supersede_prs zaitsew/bankjar "Superseded by ${retry_url}: the weekly run of ${TODAY} replaces this report with a newer one." $open_prs
         exit 0
       fi
       log "STOP: branch ${BRANCH} exists with no PR, and opening one failed; open it by hand"
-      rm -rf "$LOCK"
       exit 1
     fi
     log "branch ${BRANCH} already exists on origin with a PR; today's run was done. Stopping."
-    rm -rf "$LOCK"
     exit 0
   fi
 fi
 
 mkdir -p "$(dirname "$WT")"
 git -C "$REPO" worktree add -q -b "$BRANCH" "$WT" "$BASE_REF"
-trap cleanup EXIT
+WT_OWNED=1
 cd "$WT"
 
 # The verifier is network-bound, not a build: no build slot is awaited here. Disk is
@@ -153,6 +155,9 @@ fi
 
 if [ "$changed" != "1" ]; then
   log "report unchanged versus ${REPORT_MD} on main; no PR"
+  # Earlier PRs carry an older report than main has: nothing left to review in them.
+  # shellcheck disable=SC2086
+  [ -z "$open_prs" ] || supersede_prs zaitsew/bankjar "Closed by the ${TODAY} weekly run: main already carries the same report, so this older one has nothing left to review." $open_prs
   exit 0
 fi
 
@@ -178,6 +183,8 @@ Weekly report by `scripts/verify-weekly.sh` (launchd `com.zaitsew.bankjar.verify
 EOF
 } > pr-body.md
 
-git push -q -u origin "$BRANCH"
-url="$(gh pr create --base main --head "$BRANCH" --title "Verifier: weekly report ${run_date} (${mismatch} mismatch, ${stale_soon} stale soon)" --body-file pr-body.md)"
+push_branch "$BRANCH"
+url="$(open_pr zaitsew/bankjar "$BRANCH" "Verifier: weekly report ${run_date} (${mismatch} mismatch, ${stale_soon} stale soon)" pr-body.md)"
 log "opened ${url}; left for a person to review"
+# shellcheck disable=SC2086
+[ -z "$open_prs" ] || supersede_prs zaitsew/bankjar "Superseded by ${url}: the weekly run of ${TODAY} replaces this report with a newer one." $open_prs

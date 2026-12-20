@@ -15,7 +15,7 @@
 # One run at a time (a lock). The worktree is removed at the end unless it holds
 # a commit no remote has. A run with nothing new still deploys main when the live
 # site is behind it, so a failed deploy heals on the next run.
-set -euo pipefail
+set -Eeuo pipefail
 
 DRY=0
 [ "${1:-}" = "--dry" ] && DRY=1
@@ -29,6 +29,9 @@ TODAY="$(date -u +%Y-%m-%d)"
 BRANCH="app-refresh-$(date -u +%Y%m%d-%H%M%S)"
 
 log() { printf '%s  %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
+# shellcheck source=lib/jobs.sh
+. "$REPO/scripts/lib/jobs.sh"
+job_trap_failures
 
 # One run at a time: mkdir is atomic. A lock whose PID is gone is left by a crash.
 mkdir -p "$(dirname "$LOCK")"
@@ -44,38 +47,35 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 echo $$ > "$LOCK/pid"
 
-# The worktree is this run's own. Remove it at the end, unless it holds a commit
-# that reached no remote: then keep it and say so, so nothing is lost.
+# The worktree is this run's own. After every run, successful or not, remove it once
+# the facts say nothing is lost (clean, every commit on a remote branch). Otherwise keep
+# it and name the cause. A non-zero exit also logs the command that failed.
+WT_OWNED=0
 cleanup() {
+  local rc=$?
+  trap - ERR
+  job_exit_note "$rc"
   cd "$REPO"
-  if [ -d "$WT" ]; then
-    head="$(git -C "$WT" rev-parse HEAD 2>/dev/null || true)"
-    if [ -n "$head" ] && [ -z "$(git -C "$REPO" branch -r --contains "$head" 2>/dev/null)" ]; then
-      log "KEPT ${WT}: commit ${head} is on no remote; push or delete it by hand"
-    else
-      git worktree remove --force "$WT" >/dev/null 2>&1 || true
-      git worktree prune
-      git branch -D "$BRANCH" >/dev/null 2>&1 || true
-    fi
-  fi
+  # Only a worktree this run created is the run's to remove; a leftover the start guard
+  # refused to clear stays exactly as found.
+  if [ "$WT_OWNED" = 1 ]; then finish_worktree "$REPO" "$WT"; fi
   rm -rf "$LOCK"
 }
+trap cleanup EXIT
 
 log "start (dry=${DRY})"
 if command -v teyla >/dev/null 2>&1; then teyla load --wait --kind build >/dev/null 2>&1 || true; fi
 
-# A worktree here outlived its run (a crash, or a commit kept above). Never
-# delete it blind: stop and let a person look.
-if [ -d "$WT" ]; then
-  log "STOP: ${WT} is left from an earlier run; inspect it, then: git -C ${REPO} worktree remove ${WT}"
-  rm -rf "$LOCK"
+# A worktree here outlived its run (a crash, a failed push). Clean and fully on the
+# remote: remove it and go on. Holding work no remote has: stop and name it.
+if ! clear_leftover_worktree "$REPO" "$WT"; then
   exit 1
 fi
 
 git -C "$REPO" fetch -q origin main
 mkdir -p "$(dirname "$WT")"
 git -C "$REPO" worktree add -q -b "$BRANCH" "$WT" origin/main
-trap cleanup EXIT
+WT_OWNED=1
 cd "$WT"
 
 npm ci --silent --no-audit --no-fund
@@ -144,8 +144,8 @@ $(cat fetch.log)
 ${problems_md}
 EOF
 
-git push -q -u origin "$BRANCH"
-url="$(gh pr create --base main --head "$BRANCH" --title "Data: weekly app-store refresh ${TODAY}" --body-file pr-body.md)"
+push_branch "$BRANCH"
+url="$(open_pr zaitsew/bankjar "$BRANCH" "Data: weekly app-store refresh ${TODAY}" pr-body.md)"
 log "opened ${url}"
 gh pr merge "$url" --merge
 log "merged ${url}"
