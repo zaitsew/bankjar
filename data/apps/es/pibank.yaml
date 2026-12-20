@@ -7,21 +7,21 @@ app_name: "Pibank"
 ios:
   app_id: 6752624386
   url: https://apps.apple.com/es/app/id6752624386
-  rating: 4.28
-  ratings_count: 152
-  updated_on: 2026-11-19
+  rating: 4.34
+  ratings_count: 167
+  updated_on: 2026-12-17
   languages:
     - EN
     - ES
 android:
   package: es.pibank.app
   url: https://play.google.com/store/apps/details?id=es.pibank.app&gl=ES
-  rating: 4.97
-  ratings_count: 462
-  updated_on: 2026-10-21
+  rating: 4.96
+  ratings_count: 496
+  updated_on: 2026-12-15
 features:
   bizum: { value: false, source_url: https://finantres.com/bizum-pibank/ }
   apple_pay: { value: true, source_url: https://support.apple.com/es-lamr/109516 }
   google_pay: { value: true, source_url: https://support.google.com/pay/answer/7351836?hl=es }
-verified_on: 2026-11-23
+verified_on: 2026-12-20
 notes: "Bizum: no per a Finantres article updated 14 Oct 2026, not a Pibank page."
